@@ -92,12 +92,12 @@ async function getTotalTime() {
 
 	const res = await fetch(url, {
 		headers: {
-			Authorization: `Basic ${wakatimeKey}`,
+			Authorization: `Bearer ${wakatimeKey}`,
 		},
 	});
 
 	if (!res.ok) {
-		throw new Error("Res status:", res.status);
+		throw new Error(`Res status: ${res.status}`);
 	}
 
 	const data = await res.json();
@@ -115,7 +115,7 @@ async function getMostUsed() {
 	for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
 		const res = await fetch(url, {
 			headers: {
-				Authorization: `Basic ${wakatimeKey}`,
+				Authorization: `Bearer ${wakatimeKey}`,
 			},
 		});
 
@@ -181,7 +181,7 @@ async function getUserData() {
 	});
 
 	if (!res.ok) {
-		throw new Error("Res status:", res.status);
+		throw new Error(`Res status: ${res.status}`);
 	}
 
 	const data = await res.json();
